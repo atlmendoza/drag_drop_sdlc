@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDLC Phases Drag & Drop</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .status {
+      text-align: center;
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+    }
+
+    th, td {
+      border: 2px solid #ccc;
+      padding: 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #0078d7;
+      color: white;
+    }
+
+    .drop {
+      min-height: 50px;
+    }
+
+    .over {
+      background-color: #e8f0fe;
+      border-color: #0078d7;
+    }
+
+    .draggable {
+      display: inline-block;
+      margin: 5px;
+      padding: 8px 12px;
+      background-color: #0078d7;
+      color: white;
+      border-radius: 6px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .draggable:hover {
+      background-color: #005fa3;
+    }
+
+    #items {
+      margin-top: 20px;
+      padding: 10px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      background-color: #800000;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Drag & Drop: Complete the SDLC Table</h1>
+
+<div class="status">
+  ⏱ Time Left:
+  <span id="timer">90</span>s |
+  ✅ Score:
+  <span id="score">0</span>/14
+</div>
+
+<table>
+  <tr>
+    <th>SDLC Phase</th>
+    <th>Description</th>
+    <th>Output</th>
+  </tr>
+
+  <tr>
+    <td>Planning</td>
+    <td class="drop" data-match="planning-desc"></td>
+    <td class="drop" data-match="planning-output"></td>
+  </tr>
+
+  <tr>
+    <td>Analysis</td>
+    <td class="drop" data-match="analysis-desc"></td>
+    <td class="drop" data-match="analysis-output"></td>
+  </tr>
+
+  <tr>
+    <td>Design</td>
+    <td class="drop" data-match="design-desc"></td>
+    <td class="drop" data-match="design-output"></td>
+  </tr>
+
+  <tr>
+    <td>Development</td>
+    <td class="drop" data-match="development-desc"></td>
+    <td class="drop" data-match="development-output"></td>
+  </tr>
+
+  <tr>
+    <td>Testing</td>
+    <td class="drop" data-match="testing-desc"></td>
+    <td class="drop" data-match="testing-output"></td>
+  </tr>
+
+  <tr>
+    <td>Deployment</td>
+    <td class="drop" data-match="deployment-desc"></td>
+    <td class="drop" data-match="deployment-output"></td>
+  </tr>
+
+  <tr>
+    <td>Maintenance</td>
+    <td class="drop" data-match="maintenance-desc"></td>
+    <td class="drop" data-match="maintenance-output"></td>
+  </tr>
+</table>
+
+<h3>🧩 Drag these into the table: 🧩</h3>
+
+<div id="items">
+
+  <div class="draggable" draggable="true" id="planning-desc">
+    Identify goals, scope, budget, timeline, and feasibility.
+  </div>
+
+  <div class="draggable" draggable="true" id="planning-output">
+    Project Plan
+  </div>
+
+  <div class="draggable" draggable="true" id="analysis-desc">
+    Gather and analyze user needs and system requirements.
+  </div>
+
+  <div class="draggable" draggable="true" id="analysis-output">
+    Software Requirements Specification (SRS)
+  </div>
+
+  <div class="draggable" draggable="true" id="design-desc">
+    Create the system architecture, database structure, and user interface.
+  </div>
+
+  <div class="draggable" draggable="true" id="design-output">
+    Design Documents and Wireframes
+  </div>
+
+  <div class="draggable" draggable="true" id="development-desc">
+    Write and integrate source code based on the design.
+  </div>
+
+  <div class="draggable" draggable="true" id="development-output">
+    Source Code and Working Software
+  </div>
+
+  <div class="draggable" draggable="true" id="testing-desc">
+    Check functionality, identify defects, and verify requirements.
+  </div>
+
+  <div class="draggable" draggable="true" id="testing-output">
+    Test Reports
+  </div>
+
+  <div class="draggable" draggable="true" id="deployment-desc">
+    Release the software to end users in the production environment.
+  </div>
+
+  <div class="draggable" draggable="true" id="deployment-output">
+    Deployed System
+  </div>
+
+  <div class="draggable" draggable="true" id="maintenance-desc">
+    Fix bugs, improve features, and support users after deployment.
+  </div>
+
+  <div class="draggable" draggable="true" id="maintenance-output">
+    Updates, Patches, and Enhancements
+  </div>
+
+</div>
+
+<div class="buttons">
+  <button id="resetBtn">Reset</button>
+</div>
+
+<script>
+
+const draggables = document.querySelectorAll('.draggable');
+const drops = document.querySelectorAll('.drop');
+const itemsContainer = document.getElementById('items');
+
+let draggedItem = null;
+let score = 0;
+let timeLeft = 90;
+let timerInterval;
+
+// Shuffle cards
+function shuffle(container) {
+  for (let i = container.children.length; i >= 0; i--) {
+    container.appendChild(
+      container.children[Math.random() * i | 0]
+    );
+  }
+}
+
+shuffle(itemsContainer);
+
+// Drag events
+draggables.forEach(item => {
+
+  item.addEventListener('dragstart', () => {
+    draggedItem = item;
+
+    setTimeout(() => {
+      item.style.display = 'none';
+    }, 0);
+  });
+
+  item.addEventListener('dragend', () => {
+
+    setTimeout(() => {
+      if (draggedItem) {
+        draggedItem.style.display = 'inline-block';
+      }
+      draggedItem = null;
+    }, 0);
+
+  });
+
+});
+
+// Drop zones
+drops.forEach(cell => {
+
+  cell.addEventListener('dragover', e => {
+    e.preventDefault();
+    cell.classList.add('over');
+  });
+
+  cell.addEventListener('dragleave', () => {
+    cell.classList.remove('over');
+  });
+
+  cell.addEventListener('drop', () => {
+
+    cell.classList.remove('over');
+
+    if (
+      draggedItem &&
+      cell.dataset.match === draggedItem.id
+    ) {
+
+      cell.textContent =
+        draggedItem.textContent + " ✅";
+
+      draggedItem.remove();
+
+      score++;
+
+      document.getElementById('score').textContent = score;
+
+      if (score === 14) {
+        clearInterval(timerInterval);
+
+        setTimeout(() => {
+          alert("🎉 Congratulations! You completed the SDLC table!");
+        }, 200);
+      }
+
+    } else {
+
+      alert("❌ Incorrect cell! Try again.");
+
+    }
+
+  });
+
+});
+
+// Timer
+function startTimer() {
+
+  timerInterval = setInterval(() => {
+
+    timeLeft--;
+
+    document.getElementById('timer').textContent =
+      timeLeft;
+
+    if (timeLeft <= 0) {
+
+      clearInterval(timerInterval);
+
+      alert(
+        "⏰ Time's up! Your score: " +
+        score +
+        "/14"
+      );
+
+    }
+
+  }, 1000);
+
+}
+
+startTimer();
+
+// Reset
+document.getElementById('resetBtn').addEventListener('click', () => {
+  location.reload();
+});
+
+</script>
+
+</body>
+</html>
